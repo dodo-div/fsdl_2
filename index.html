@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | College Portal</title>
+
+  <!-- Bootstrap 5 CDN (Framework) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- STYLE TYPE 3: External CSS (linked file) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- STYLE TYPE 2: Internal CSS (inside <style> tag in <head>) -->
+  <style>
+    /* These styles live inside the HTML file itself */
+
+    /* Tag Selector — applies to ALL <h1> tags */
+    h1 {
+      color: white;
+      font-weight: 800;
+    }
+
+    /* Class Selector */
+    .section-title-underline {
+      border-bottom: 3px solid #3949ab;
+      display: inline-block;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+
+    /* ID Selector */
+    #notice-heading {
+      color: #b71c1c;
+      font-size: 1.3rem;
+    }
+
+    /* Tag + pseudo-class selector */
+    a:hover {
+      color: #1a237e;
+      text-decoration: underline;
+    }
+
+    /* Table row hover color */
+    tbody tr:hover {
+      background-color: #e8eaf6;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================================================
+     NAVBAR (Navigation Bar with Dropdown)
+     Bootstrap component: navbar
+================================================ -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top shadow">
+  <div class="container">
+
+    <!-- Brand / Logo -->
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <i class="bi bi-mortarboard-fill me-2"></i>CollegePortal
+    </a>
+
+    <!-- Hamburger button (shows on mobile) -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1">
+
+        <!-- Links WITHIN the same page (anchor links) -->
+        <li class="nav-item">
+          <a class="nav-link" href="#about-section">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#courses-section">Courses</a>
+        </li>
+
+        <!-- DROPDOWN LIST in Navbar -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Resources
+          </a>
+          <ul class="dropdown-menu">
+            <!-- Links to other pages, opening in NEW TAB -->
+            <li>
+              <a class="dropdown-item" href="https://developer.mozilla.org" target="_blank">
+                <i class="bi bi-box-arrow-up-right me-1"></i>MDN Docs
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="https://getbootstrap.com" target="_blank">
+                <i class="bi bi-box-arrow-up-right me-1"></i>Bootstrap Docs
+              </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item" href="https://w3schools.com" target="_blank">
+                <i class="bi bi-box-arrow-up-right me-1"></i>W3Schools
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#register-section">Register</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#students-section">Students</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ================================================
+     HERO SECTION
+================================================ -->
+<section class="hero-section text-center">
+  <div class="container">
+
+    <!-- IMAGE 1: College Logo -->
+    <img src="https://placehold.co/90x90/ffffff/1a237e?text=CP"
+         class="rounded-circle mb-3 shadow"
+         alt="College Logo"
+         width="90">
+
+    <h1 class="display-5">Student Registration Portal</h1>
+    <p class="lead">Enroll in your dream course at <strong>City College of Technology</strong></p>
+
+    <!-- Buttons with page links -->
+    <a href="#register-section" class="btn btn-light btn-lg me-2 mt-2">
+      <i class="bi bi-pencil-fill me-1"></i>Register Now
+    </a>
+    <a href="#about-section" class="btn btn-outline-light btn-lg mt-2">
+      <i class="bi bi-info-circle me-1"></i>Learn More
+    </a>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     MAIN CONTENT
+================================================ -->
+<div class="container">
+
+
+  <!-- ---- ABOUT SECTION ---- -->
+  <section id="about-section">
+    <h2 class="section-title-underline">
+      <i class="bi bi-building me-2"></i>About Our College
+    </h2>
+
+    <div class="row align-items-center g-4">
+      <div class="col-md-6">
+
+        <!-- PARAGRAPH tags -->
+        <p>
+          Welcome to <strong>City College of Technology</strong>, a premier institution
+          dedicated to academic excellence and holistic student development.
+          Established in 1990, we offer undergraduate and postgraduate programs.
+        </p>
+        <p>
+          Our state-of-the-art infrastructure, experienced faculty, and industry
+          tie-ups make us the <em>best choice</em> for building your career.
+          <u>Admissions are now open</u> for the academic year 2025–26.
+        </p>
+
+        <!-- ID selector in use -->
+        <div id="special">
+          <i class="bi bi-star-fill text-warning me-1"></i>
+          <strong>Ranked #1</strong> among engineering colleges in the district
+          for 3 consecutive years!
+        </div>
+
+      </div>
+
+      <div class="col-md-6 text-center">
+        <!-- IMAGE 2: Campus -->
+        <img src="https://placehold.co/500x280/3949ab/ffffff?text=College+Campus"
+             class="img-fluid rounded shadow"
+             alt="Campus Image">
+        <!-- IMAGE 3: Facilities -->
+        <img src="https://placehold.co/500x100/42a5f5/ffffff?text=Library+%7C+Labs+%7C+Sports+%7C+Hostel"
+             class="img-fluid rounded shadow mt-2"
+             alt="Facilities">
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="row g-4">
+
+      <!-- UNORDERED LIST -->
+      <div class="col-md-6">
+        <div class="highlight-box">
+          <h5><i class="bi bi-check2-circle text-success me-1"></i>Why Choose Us?</h5>
+          <ul class="mt-2">
+            <li>NAAC Accredited – Grade A+</li>
+            <li>100% Placement Assistance</li>
+            <li>World-class Labs &amp; Library</li>
+            <li>Scholarships for meritorious students</li>
+            <li>Active student clubs &amp; sports teams</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ORDERED LIST -->
+      <div class="col-md-6">
+        <div class="custom-border">
+          <h5><i class="bi bi-calendar-check text-primary me-1"></i>Academic Calendar 2025–26</h5>
+          <ol>
+            <li>Admissions Open: June 1 – July 15</li>
+            <li>Orientation Day: July 20</li>
+            <li>Semester I Begins: August 1</li>
+            <li>Mid-Semester Exams: October 10</li>
+            <li>Semester I Ends: November 30</li>
+            <li>Results Declared: December 15</li>
+          </ol>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <div class="section-divider"></div>
+
+
+  <!-- ---- COURSES SECTION ---- -->
+  <section id="courses-section">
+    <h2 class="section-title-underline">
+      <i class="bi bi-journal-bookmark me-2"></i>Available Courses
+    </h2>
+    <p>Choose from our wide range of programs designed for the modern learner.</p>
+
+    <div class="row g-4 mt-1">
+
+      <!-- Course Card 1 -->
+      <div class="col-md-4">
+        <div class="card card-hover h-100 shadow-sm">
+          <!-- IMAGE 4 -->
+          <img src="https://placehold.co/400x160/1a237e/ffffff?text=B.Tech+CSE"
+               class="card-img-top" alt="CSE Course">
+          <div class="card-body">
+            <h5 class="card-title">B.Tech – Computer Science</h5>
+            <span class="badge bg-primary badge-course">4 Years</span>
+            <span class="badge bg-success badge-course">Full-time</span>
+            <p class="card-text mt-2">
+              Covers programming, AI/ML, data structures, OS, and networking.
+            </p>
+          </div>
+          <div class="card-footer">
+            <!-- STYLE TYPE 1: Inline CSS -->
+            <a href="#register-section"
+               style="color:#1a237e; font-weight:600; font-size:14px;">
+              Enroll Now →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 2 -->
+      <div class="col-md-4">
+        <div class="card card-hover h-100 shadow-sm">
+          <!-- IMAGE 5 -->
+          <img src="https://placehold.co/400x160/283593/ffffff?text=BCA"
+               class="card-img-top" alt="BCA Course">
+          <div class="card-body">
+            <h5 class="card-title">BCA – Bachelor of Computer Applications</h5>
+            <span class="badge bg-primary badge-course">3 Years</span>
+            <span class="badge bg-warning text-dark badge-course">Full-time</span>
+            <p class="card-text mt-2">
+              Perfect blend of theory and practical computer application skills.
+            </p>
+          </div>
+          <div class="card-footer">
+            <a href="#register-section"
+               style="color:#1a237e; font-weight:600; font-size:14px;">
+              Enroll Now →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 3 -->
+      <div class="col-md-4">
+        <div class="card card-hover h-100 shadow-sm">
+          <!-- IMAGE 6 -->
+          <img src="https://placehold.co/400x160/42a5f5/ffffff?text=MBA"
+               class="card-img-top" alt="MBA Course">
+          <div class="card-body">
+            <h5 class="card-title">MBA – Master of Business Administration</h5>
+            <span class="badge bg-primary badge-course">2 Years</span>
+            <span class="badge bg-danger badge-course">PG</span>
+            <p class="card-text mt-2">
+              Develop leadership and management skills for the global market.
+            </p>
+          </div>
+          <div class="card-footer">
+            <a href="#register-section"
+               style="color:#1a237e; font-weight:600; font-size:14px;">
+              Enroll Now →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <div class="section-divider"></div>
+
+
+  <!-- ---- REGISTRATION FORM ---- -->
+  <section id="register-section">
+    <h2 class="section-title-underline">
+      <i class="bi bi-person-plus me-2"></i>Student Registration Form
+    </h2>
+    <p>
+      Fill in all details carefully. Fields marked
+      <span style="color:red; font-weight:bold;">*</span> are mandatory.
+    </p>
+
+    <div class="custom-border shadow-sm">
+      <form>
+        <div class="row g-3">
+
+          <!-- Personal Info Heading -->
+          <div class="col-12">
+            <h5 class="text-primary">
+              <i class="bi bi-person me-1"></i>Personal Information
+            </h5>
+          </div>
+
+          <!-- Text Input -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              Full Name <span style="color:red;">*</span>
+            </label>
+            <input type="text" class="form-control" placeholder="e.g. Rahul Sharma">
+          </div>
+
+          <!-- Date Input -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              Date of Birth <span style="color:red;">*</span>
+            </label>
+            <input type="date" class="form-control">
+          </div>
+
+          <!-- Email Input -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              Email Address <span style="color:red;">*</span>
+            </label>
+            <input type="email" class="form-control" placeholder="rahul@example.com">
+          </div>
+
+          <!-- Tel Input -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Mobile Number</label>
+            <input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX">
+          </div>
+
+          <!-- Radio Buttons -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              Gender <span style="color:red;">*</span>
+            </label>
+            <div class="d-flex gap-3 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="gender" id="male">
+                <label class="form-check-label" for="male">Male</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="gender" id="female">
+                <label class="form-check-label" for="female">Female</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="gender" id="other">
+                <label class="form-check-label" for="other">Other</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- DROPDOWN LIST (Select) -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Blood Group</label>
+            <select class="form-select">
+              <option value="">-- Select --</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option>
+              <option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+
+          <!-- Academic Info -->
+          <div class="col-12 mt-2">
+            <h5 class="text-primary">
+              <i class="bi bi-book me-1"></i>Academic Information
+            </h5>
+          </div>
+
+          <!-- Course Dropdown -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              Course <span style="color:red;">*</span>
+            </label>
+            <select class="form-select">
+              <option value="">-- Select Course --</option>
+              <option>B.Tech – Computer Science</option>
+              <option>BCA</option>
+              <option>BSc – Information Technology</option>
+              <option>MBA</option>
+              <option>MCA</option>
+            </select>
+          </div>
+
+          <!-- Year Dropdown -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Year of Admission</label>
+            <select class="form-select">
+              <option>2024</option>
+              <option>2025</option>
+              <option>2026</option>
+            </select>
+          </div>
+
+          <!-- Number Input -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Previous Score (%)</label>
+            <input type="number" class="form-control"
+                   placeholder="e.g. 85" min="0" max="100">
+          </div>
+
+          <!-- City Input -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">City</label>
+            <input type="text" class="form-control" placeholder="e.g. Nashik">
+          </div>
+
+          <!-- Textarea -->
+          <div class="col-12">
+            <label class="form-label fw-semibold">Address</label>
+            <textarea class="form-control" rows="2"
+                      placeholder="Full residential address..."></textarea>
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="col-12">
+            <label class="form-label fw-semibold">Interests / Clubs</label>
+            <div class="d-flex flex-wrap gap-3 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox">
+                <label class="form-check-label">Coding Club</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox">
+                <label class="form-check-label">Robotics</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox">
+                <label class="form-check-label">Sports</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox">
+                <label class="form-check-label">Cultural</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox">
+                <label class="form-check-label">NSS</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- File Inputs -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Upload Photo</label>
+            <input type="file" class="form-control" accept="image/*">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Upload Documents (PDF)</label>
+            <input type="file" class="form-control" accept=".pdf">
+          </div>
+
+          <!-- Checkbox: Terms -->
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="terms">
+              <label class="form-check-label" for="terms">
+                I agree to the
+                <a href="#" target="_blank">Terms &amp; Conditions</a> and
+                <a href="#" target="_blank">Privacy Policy</a>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit / Reset Buttons -->
+          <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-send me-1"></i>Submit Registration
+            </button>
+            <button type="reset" class="btn btn-outline-secondary px-4">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  <div class="section-divider"></div>
+
+
+  <!-- ---- STUDENTS TABLE ---- -->
+  <section id="students-section">
+    <h2 class="section-title-underline">
+      <i class="bi bi-table me-2"></i>Registered Students
+    </h2>
+    <p>List of currently enrolled students for the academic year 2025–26.</p>
+
+    <div class="table-responsive custom-border">
+      <table class="table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr class="table-header text-center">
+            <th>#</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Year</th>
+            <th>City</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center">1</td>
+            <!-- IMAGE 7 (inline avatar) -->
+            <td class="text-center">
+              <img src="https://placehold.co/36x36/3949ab/fff?text=RS"
+                   class="rounded-circle" alt="Rahul">
+            </td>
+            <td>Rahul Sharma</td>
+            <td>B.Tech – CSE</td>
+            <td>1st Year</td>
+            <td>Nashik</td>
+            <td><span class="badge bg-success">Active</span></td>
+          </tr>
+          <tr>
+            <td class="text-center">2</td>
+            <td class="text-center">
+              <img src="https://placehold.co/36x36/42a5f5/fff?text=PM"
+                   class="rounded-circle" alt="Priya">
+            </td>
+            <td>Priya Mehta</td>
+            <td>BCA</td>
+            <td>2nd Year</td>
+            <td>Pune</td>
+            <td><span class="badge bg-success">Active</span></td>
+          </tr>
+          <tr>
+            <td class="text-center">3</td>
+            <td class="text-center">
+              <img src="https://placehold.co/36x36/1a237e/fff?text=AK"
+                   class="rounded-circle" alt="Amit">
+            </td>
+            <td>Amit Kumar</td>
+            <td>MBA</td>
+            <td>1st Year</td>
+            <td>Mumbai</td>
+            <td><span class="badge bg-warning text-dark">Pending</span></td>
+          </tr>
+          <tr>
+            <td class="text-center">4</td>
+            <td class="text-center">
+              <img src="https://placehold.co/36x36/283593/fff?text=SP"
+                   class="rounded-circle" alt="Sneha">
+            </td>
+            <td>Sneha Patil</td>
+            <td>BSc – IT</td>
+            <td>3rd Year</td>
+            <td>Nagpur</td>
+            <td><span class="badge bg-success">Active</span></td>
+          </tr>
+          <tr>
+            <td class="text-center">5</td>
+            <td class="text-center">
+              <img src="https://placehold.co/36x36/ef5350/fff?text=VD"
+                   class="rounded-circle" alt="Vikas">
+            </td>
+            <td>Vikas Desai</td>
+            <td>MCA</td>
+            <td>2nd Year</td>
+            <td>Aurangabad</td>
+            <td><span class="badge bg-danger">Inactive</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <div class="section-divider"></div>
+
+
+  <!-- ---- QUICK LINKS ---- -->
+  <section>
+    <h2 class="section-title-underline">
+      <i class="bi bi-link-45deg me-2"></i>Quick Links
+    </h2>
+    <div class="row g-3">
+
+      <!-- Link WITHIN page -->
+      <div class="col-md-3">
+        <div class="card text-center card-hover p-3 shadow-sm">
+          <i class="bi bi-arrow-up-circle-fill fs-2 text-primary"></i>
+          <p class="mt-2 mb-0">
+            <a href="#about-section">↑ Back to Top</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Links to OTHER pages, NEW TAB -->
+      <div class="col-md-3">
+        <div class="card text-center card-hover p-3 shadow-sm">
+          <i class="bi bi-bootstrap-fill fs-2" style="color:#7952b3;"></i>
+          <p class="mt-2 mb-0">
+            <a href="https://getbootstrap.com" target="_blank">Bootstrap Docs</a>
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center card-hover p-3 shadow-sm">
+          <i class="bi bi-globe fs-2 text-success"></i>
+          <p class="mt-2 mb-0">
+            <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a>
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center card-hover p-3 shadow-sm">
+          <i class="bi bi-mortarboard fs-2 text-danger"></i>
+          <p class="mt-2 mb-0">
+            <a href="https://nptel.ac.in" target="_blank">NPTEL Courses</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <div class="section-divider"></div>
+
+
+  <!-- ---- NOTICE BOARD ---- -->
+  <section>
+    <h3 id="notice-heading">
+      <i class="bi bi-megaphone me-2"></i>Notice Board
+    </h3>
+
+    <!-- ID #special used here -->
+    <div id="special" class="mb-3">
+      <strong>
+        <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>Important:
+      </strong>
+      Last date for registration is <u>July 15, 2025</u>.
+      Late submissions will <strong>not</strong> be accepted.
+    </div>
+
+    <p>
+      The college administration requests all students to carry
+      <strong>original documents</strong> at the time of registration.
+      Photocopies <em>must be self-attested</em>. Students from reserved
+      categories should bring their caste certificates for fee concession.
+    </p>
+    <p>
+      For any queries, contact the
+      <a href="mailto:admissions@citycollege.edu">Admissions Office</a>
+      or visit Room <mark>101, Admin Block</mark>.
+      Helpline: <a href="tel:+911234567890">+91 12345 67890</a>.
+    </p>
+  </section>
+
+
+</div><!-- /container -->
+
+
+<!-- ================================================
+     FOOTER
+================================================ -->
+<footer class="footer-bg mt-5 py-4">
+  <div class="container text-center">
+    <p class="mb-1" style="color:#cfd8dc;">
+      © 2025 <strong>City College of Technology</strong>. All Rights Reserved.
+    </p>
+    <p class="mb-0" style="font-size:0.85rem; color:#90a4ae;">
+      <a href="#" class="text-light me-3">Privacy Policy</a>
+      <a href="#" class="text-light me-3">Terms of Use</a>
+      <a href="https://getbootstrap.com" target="_blank" class="text-light">
+        Powered by Bootstrap 5
+      </a>
+    </p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS Bundle (required for Navbar & Dropdown to work) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
